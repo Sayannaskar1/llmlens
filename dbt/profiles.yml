@@ -1,0 +1,19 @@
+# Connection to the DuckDB file of one data folder. dbt builds everything into the `staging` schema;
+# `python -m llmlens transform` copies the tables into `main` in one transaction only if every test passed.
+# The path comes from LLMLENS_DUCKDB_PATH,
+# which `python -m llmlens transform` sets. TimeZone UTC matters: hours are cut in the session's
+# time zone, and a machine on a half-hour offset (such as +05:30) would cut them at half past.
+llmlens:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('LLMLENS_DUCKDB_PATH') }}"
+      schema: staging
+      threads: 1
+      settings:
+        TimeZone: UTC
+        # Extensions (iceberg, for the Spark engine) load only from the project folder; never ~/.duckdb.
+        extension_directory: "{{ env_var('LLMLENS_DUCKDB_EXTENSION_DIR') }}"
+        autoinstall_known_extensions: false
+        autoload_known_extensions: true

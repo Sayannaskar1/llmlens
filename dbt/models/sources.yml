@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: clean
+    description: >
+      Tables written by `python -m llmlens ingest` (the clean layer, DuckDB engine). With the Spark engine
+      the macro clean_table() reads the Iceberg tables instead. Key tests live on stg_traces, so they
+      run for both engines.
+    schema: main
+    tables:
+      - name: clean_traces
+        description: One row per valid LLM call. cost_usd was fixed when the row was loaded.
+      - name: model_prices
+        description: Prices from seeds/model_prices.csv at the last ingest. Local models have none.

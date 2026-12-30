@@ -1,0 +1,4 @@
+model,input_price,output_price
+synth-small,0.15,0.60
+synth-medium,1.00,4.00
+synth-large,5.00,20.00

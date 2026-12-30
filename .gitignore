@@ -1,0 +1,25 @@
+.venv/
+.venv-*/
+data/
+warehouse/
+airflow_home/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.duckdb
+*.duckdb.wal
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+spark-warehouse/
+metastore_db/
+derby.log
+.env
+.DS_Store
+jars/
+.duckdb_extensions/
+.spark/
+
+# Phase 7: Airflow (its own environment; database, logs, secrets and generated password)
+.venv-airflow/
+airflow_home/

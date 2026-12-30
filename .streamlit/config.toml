@@ -1,0 +1,6 @@
+# Keep the dashboard private and offline.
+[server]
+address = "localhost"   # only this computer can open it, not others on the same network
+
+[browser]
+gatherUsageStats = false   # do not send usage statistics to Streamlit

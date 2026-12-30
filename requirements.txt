@@ -1,0 +1,17 @@
+# Phase 1
+numpy==2.4.6
+pyarrow==26.0.1  # phase 4: streamlit requires pyarrow<27
+pytest==9.2.0
+
+# Phase 2
+duckdb==2.0.1
+
+# Phase 4
+streamlit==1.69.0
+
+# Phase 5
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
+
+# Phase 6 (Spark is optional: DuckDB stays the default engine; Spark also needs Java 17 or 21)
+pyspark==4.1.4

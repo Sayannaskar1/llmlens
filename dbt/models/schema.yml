@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: stg_traces
+    description: One row per clean call, tidy names (view).
+    columns:
+      - name: trace_id
+        data_tests: [unique, not_null]
+
+  - name: fct_llm_calls
+    description: "Fact table. Grain: one row per LLM call."
+    columns:
+      - name: trace_id
+        data_tests: [unique, not_null]
+      - name: called_at
+        data_tests: [not_null]
+      - name: hour
+        data_tests: [not_null]
+      - name: cost_usd
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ["ok", "error"]}
+      - name: source
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ["synthetic", "ollama"]}
+      - name: model
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_model')", field: model}
+      - name: feature
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_feature')", field: feature}
+
+  - name: dim_model
+    description: "Dimension. Grain: one row per model; local models may have no price."
+    columns:
+      - name: model
+        data_tests: [unique, not_null]
+      - name: is_priced
+        data_tests: [not_null]
+      - name: is_local
+        data_tests: [not_null]
+
+  - name: dim_feature
+    description: "Dimension. Grain: one row per feature name; unknown names are allowed."
+    columns:
+      - name: feature
+        data_tests: [unique, not_null]
+      - name: is_known
+        data_tests: [not_null]
+
+  - name: hourly_metrics
+    description: "Grain: one row per hour and model. Read by detect and the dashboard."
+    data_tests:
+      - unique_combination:
+          arguments: {columns: ["hour", "model"]}
+    columns:
+      - name: hour
+        data_tests: [not_null]
+      - name: calls
+        data_tests: [not_null]
+      - name: model
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_model')", field: model}
+
+  - name: daily_cost
+    description: "Grain: one row per day (UTC), model and feature."
+    data_tests:
+      - unique_combination:
+          arguments: {columns: ["day", "model", "feature"]}
+    columns:
+      - name: model
+        data_tests:
+          - relationships:
+              arguments: {to: "ref('dim_model')", field: model}
+      - name: feature
+        data_tests:
+          - relationships:
+              arguments: {to: "ref('dim_feature')", field: feature}

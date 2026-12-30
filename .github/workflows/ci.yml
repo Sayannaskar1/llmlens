@@ -1,0 +1,48 @@
+# Runs the tests on every push and pull request, on Python 3.11, with small generated data only.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30   # Spark tests plus two installs; GitHub runners are slower than the M2
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - uses: actions/setup-java@v4   # only for the Spark tests; the default DuckDB engine needs no Java
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Tests (5,000 to 60,000 generated rows, in temporary folders; includes the Spark tests)
+        run: pytest -v
+
+      - name: Airflow DAG tests (phase 7; Airflow in its own environment, tasks use .venv)
+        run: |
+          python -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+          python -m venv .venv-airflow
+          .venv-airflow/bin/pip install -q "apache-airflow==3.4.1" --constraint constraints/airflow-3.4.1-py3.11.txt
+          .venv-airflow/bin/pip install -q "pytest==9.2.0" --constraint constraints/airflow-3.4.1-py3.11.txt
+          .venv-airflow/bin/python -m pytest -v tests/test_dag.py
+
+      - name: Pipeline smoke run (20,000 rows; transform runs dbt build, which stops the run if a dbt test fails)
+        run: |
+          python -m llmlens generate --rows 20000 --data-dir data/ci
+          python -m llmlens ingest --data-dir data/ci
+          python -m llmlens check --data-dir data/ci --expect-clean 19900 --expect-quarantined 100 --expect-duplicates 200 --expect-each-reason 10
+          python -m llmlens transform --data-dir data/ci
+          python -m llmlens detect --data-dir data/ci
+          python -m llmlens score --data-dir data/ci
