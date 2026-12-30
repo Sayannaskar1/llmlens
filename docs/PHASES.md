@@ -67,7 +67,7 @@ Headline p95 must be calculated from calls. Averaging hourly p95 values is wrong
 **Done when**
 - [x] The dashboard opens and its numbers match direct SQL queries
 - [x] It handles missing data and empty filters without an error screen
-- [ ] CI runs the tests on every push and passes *(open: the workflow exists but has never run on GitHub; see PROGRESS.md)*
+- [ ] CI runs the tests on every push and passes *(open: the workflow runs on every push and the README badge shows the current result; see PROGRESS.md)*
 - [x] The README has real results, a screenshot and working run steps
 - [x] A fresh clone works by following only the README and `SETUP.md`
 
@@ -83,7 +83,7 @@ Move the metric SQL into dbt, then remove the old `metrics` command.
 - [x] Tests cover unique, not null, accepted values and relationships
 - [x] dbt `hourly_metrics` matches the phase 3 table before the old code is removed
 - [x] `detect`, `score` and the dashboard work from the dbt tables
-- [ ] CI runs dbt on a small dataset *(open: the workflow exists but has never run on GitHub; see PROGRESS.md)*
+- [ ] CI runs dbt on a small dataset *(open: the workflow runs on every push and the README badge shows the current result; see PROGRESS.md)*
 
 **Owner learns:** facts and dimensions, dbt tests, lineage.
 

@@ -1,12 +1,14 @@
 # LLMLens
 
+[![CI](https://github.com/Sayannaskar1/llmlens/actions/workflows/ci.yml/badge.svg)](https://github.com/Sayannaskar1/llmlens/actions/workflows/ci.yml)
+
 **A local data pipeline that shows which LLM calls are slow, expensive, failing or getting worse, and when it started.**
 
 > **Status:** complete (phases 1 to 7; phase 8, real traces from Ollama, was not built because it was optional).
 > **All data is synthetic.** Every number below comes from a recorded run in [PROGRESS.md](PROGRESS.md).
 >
-> **CI:** a GitHub Actions workflow exists in `.github/workflows/ci.yml`. It had **not yet run on
-> GitHub** when this copy was prepared; its commands pass locally.
+> **CI:** GitHub Actions runs `.github/workflows/ci.yml` on every push. The badge above shows the
+> result of the latest run.
 
 **What it shows:** incremental, idempotent ingestion with quarantine and reconciliation; dbt models
 and tests published in one transaction; anomaly detection scored against a hidden answer file; the
@@ -82,7 +84,7 @@ You need a Mac (or Linux) with Python 3.11 or 3.12 and Git. No Docker, no accoun
 **1. Get the code and set up Python** (details and troubleshooting in [docs/SETUP.md](docs/SETUP.md)):
 
 ```bash
-git clone <repository URL> llmlens
+git clone https://github.com/Sayannaskar1/llmlens.git llmlens
 cd llmlens
 python3.11 -m venv .venv          # or python3.12
 source .venv/bin/activate
@@ -176,7 +178,7 @@ To start again from nothing, delete the `data/` folder yourself (it is not in Gi
 | Modelling and tests | dbt-core 1.12 with dbt-duckdb (6 models, 33 dbt tests); pytest (99 tests in `.venv`; the 10 DAG tests run in `.venv-airflow`) |
 | Orchestration | Apache Airflow 3.4.1 (optional; LocalExecutor, SQLite, localhost only) |
 | Serving | Streamlit 1.69 |
-| CI | GitHub Actions workflow (written, never run: see Limitations) |
+| CI | GitHub Actions workflow, runs on every push (see the badge for the current result) |
 
 ## Limitations
 
@@ -191,10 +193,9 @@ To start again from nothing, delete the `data/` folder yourself (it is not in Gi
   It does not demonstrate cloud or streaming experience.
 - Airflow runs as a local demo setup (LocalExecutor, SQLite), not a production deployment. The
   backfill exists for the DuckDB engine only.
-- The CI workflow had not run on GitHub when this copy was prepared: the project was developed
-  locally and published later.
+- The project was developed locally and published later. CI runs on every push; the badge at the
+  top shows the current result.
 - The dashboard screenshot was taken in phase 4. Its numbers still match the data; the sidebar now
   also names the clean-layer engine.
 - Existing tools such as Langfuse and Arize Phoenix solve this problem in production.
   This project was built to learn the data engineering behind such tools.
-# llmlens

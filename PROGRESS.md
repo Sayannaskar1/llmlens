@@ -14,7 +14,7 @@ OpenJDK 21.0.11 (only for the optional Spark engine).
 | 1 | Trace generator | done |
 | 2 | Ingestion | done |
 | 3 | Metrics and anomaly detection | done (thresholds frozen before any evaluation data existed) |
-| 4 | Dashboard, CI, README | done (CI not yet run on GitHub) |
+| 4 | Dashboard, CI, README | done (CI runs on every push; see the README badge) |
 | 5 | dbt | done |
 | 6 | PySpark and Iceberg | done, with a benchmark |
 | 7 | Airflow | done |
@@ -22,9 +22,10 @@ OpenJDK 21.0.11 (only for the optional Spark engine).
 
 ## Open items
 
-1. **CI passes on GitHub: not verified yet.** The workflow (`.github/workflows/ci.yml`) has not run
-   on GitHub. Its commands pass locally and it parses as YAML. The PHASES.md items "CI runs the
-   tests on every push and passes" and "CI runs dbt on a small dataset" stay open until it runs.
+1. **CI result on GitHub: not recorded here.** The workflow (`.github/workflows/ci.yml`) runs on
+   every push, and the README badge shows the current result. Its commands pass locally. The
+   PHASES.md items "CI runs the tests on every push and passes" and "CI runs dbt on a small
+   dataset" stay open until a passing run is recorded.
 
 ## Notes
 
